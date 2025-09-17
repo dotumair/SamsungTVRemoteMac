@@ -21,5 +21,22 @@
 			</array>
 		</dict>
 	</dict>
+    <key>NSLocalNetworkUsageDescription</key>
+    <string>We need local network access to discover and communicate with nearby devices.</string>
+    <key>NSBonjourServices</key>
+    <array>
+        <string>_preflight_check._tcp</string>
+    </array>
+    <key>UIAppFonts</key>
+    <array>
+        <string>Lexend-Regular.ttf</string>
+        <string>Lexend-Bold.ttf</string>
+        <string>Lexend-Light.ttf</string>
+        <string>Lexend-Medium.ttf</string>
+        <string>Lexend-SemiBold.ttf</string>
+        <string>Lexend-Thin.ttf</string>
+    </array>
+    <key>UIUserInterfaceStyle</key>
+    <string>Dark</string>
 </dict>
 </plist>

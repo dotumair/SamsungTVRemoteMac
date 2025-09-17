@@ -1,11 +1,6 @@
-//
-//  SceneDelegate.swift
-//  TVRemoteSamsungMac
-//
-//  Created by umair on 12/09/2025.
-//
 
 import UIKit
+import Dynamic
 
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
@@ -50,3 +45,12 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
 }
 
+extension UIWindow {
+    var nsWindow: NSObject? {
+        var nsWindow = Dynamic.NSApplication.sharedApplication.delegate.hostWindowForUIWindow(self)
+        if #available(macOS 11, *) {
+            nsWindow = nsWindow.attachedWindow
+        }
+        return nsWindow.asObject
+    }
+}

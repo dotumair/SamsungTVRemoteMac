@@ -1,11 +1,7 @@
-//
-//  AppDelegate.swift
-//  TVRemoteSamsungMac
-//
-//  Created by umair on 12/09/2025.
-//
 
 import UIKit
+import Firebase
+import FirebaseAuth
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -14,6 +10,15 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         // Override point for customization after application launch.
+        FirebaseApp.configure()
+        Database.database().isPersistenceEnabled = true
+        Auth.auth().signInAnonymously { _, _ in
+            FRConfigService.shared.activate()
+            CLConfigService.shared.fetchConfigs()
+        }
+                
+        InAppService.shared.load()
+
         return true
     }
 

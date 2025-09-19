@@ -6,8 +6,6 @@ import SwiftUI
 
 enum SettingType: String, CaseIterable {
     case connect
-    case vibration
-    case help
     case share
     case support
 }
@@ -17,10 +15,6 @@ extension SettingType {
         switch self {
         case .connect:
             return "Connect to a TV Device"
-        case .vibration:
-            return "Vibration"
-        case .help:
-            return "Help"
         case .share:
             return "Share App"
         case .support:
@@ -32,10 +26,6 @@ extension SettingType {
         switch self {
         case .connect:
             return "tvIcon"
-        case .vibration:
-            return "vibrationIcon"
-        case .help:
-            return "supportIcon"
         case .share:
             return "shareIcon"
         case .support:
@@ -112,15 +102,6 @@ extension SettingsVC: UICollectionViewDelegate, UICollectionViewDataSource, UICo
                 let vc = NoDevicesVC()
                 topViewController.present(vc, animated: true)
             }
-            break
-        case .vibration:
-            let value = UserDefaults.standard.vibrationEnabled
-            UserDefaults.standard.vibrationEnabled = !value
-            collectionView.reloadData()
-            break
-        case .help:
-            let vc = UIHostingController(rootView: FAQView())
-            self.navigationController?.pushViewController(vc, animated: true)
             break
         case .share:
             if let cell = collectionView.cellForItem(at: indexPath) {

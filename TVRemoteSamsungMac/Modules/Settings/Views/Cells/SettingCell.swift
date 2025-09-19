@@ -28,18 +28,6 @@ class SettingCell: UICollectionViewCell {
         return view
     }()
     
-    private lazy var switchView: UISwitch = {
-        let sw = UISwitch()
-        sw.onTintColor = UIColor.foreground
-        sw.translatesAutoresizingMaskIntoConstraints = false
-        sw.addTarget(self, action: #selector(switchViewChange), for: .valueChanged)
-        return sw
-    }()
-    
-    @objc private func switchViewChange() {
-        UserDefaults.standard.vibrationEnabled = switchView.isOn
-    }
-    
     override init(frame: CGRect) {
         super.init(frame: frame)
         
@@ -53,9 +41,6 @@ class SettingCell: UICollectionViewCell {
         
         contentView.addSubview(titleLabel)
         titleLabel.addConstraints(left: .equalToWithOffset(imageViewCircle.snp.right, 16.dp), centerY: .equalToSuperView(0))
-        
-        contentView.addSubview(switchView)
-        switchView.addConstraints(right: .equalToSuperView(-20.dp), centerY: .equalToSuperView(0))
         
         //divider
         let div = UIView()
@@ -71,7 +56,5 @@ class SettingCell: UICollectionViewCell {
     func setupCell(with type: SettingType) {
         titleLabel.text = type.title
         imageView.image = UIImage(named: type.image)
-        switchView.isHidden = type != .vibration
-        switchView.isOn = UserDefaults.standard.vibrationEnabled
     }
 }

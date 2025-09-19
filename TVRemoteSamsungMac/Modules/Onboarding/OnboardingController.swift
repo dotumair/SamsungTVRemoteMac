@@ -75,9 +75,20 @@ class OnboardingController: UIViewController {
             collectionView.scrollToItem(at: indexPath, at: .centeredHorizontally, animated: true)
             pageControl.currentPage = currentIndex
         } else {
-            let vc = MainTabBarVC.initController(from: Storyboards.Main)
+            setMainWindowSize()
+            let vc = MainVC.initController(from: Storyboards.Main)
             self.navigationController?.setViewControllers([vc], animated: true)
         }
+    }
+    
+    func setMainWindowSize() {
+        #if targetEnvironment(macCatalyst)
+        UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+         .forEach { ws in
+             ws.sizeRestrictions?.minimumSize = AppConstraints.mainSize
+             ws.sizeRestrictions?.maximumSize = AppConstraints.mainSize
+        }
+        #endif
     }
     
     @objc private func pageControlChanged() {

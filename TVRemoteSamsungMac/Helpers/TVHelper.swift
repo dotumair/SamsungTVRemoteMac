@@ -48,9 +48,6 @@ class TVHelper {
             remoteStatusPublisher.send(.unauthorized)
         }
         tvCommander.sendRemoteCommand(key: command)
-        if UserDefaults.standard.vibrationEnabled {
-            Haptic.impact(.light).generate()
-        }
     }
     
     func sendText(_ text: String) {
@@ -64,9 +61,6 @@ class TVHelper {
             remoteStatusPublisher.send(.unauthorized)
         }
         tvCommander.sendText(text)
-        if UserDefaults.standard.vibrationEnabled {
-            Haptic.impact(.light).generate()
-        }
     }
 
     func launchApp(app: TVApp) {

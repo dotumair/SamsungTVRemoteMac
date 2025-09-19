@@ -1,17 +1,8 @@
 
 import UIKit
-import BottomPopup
 
-class DialpadVC: BottomPopupViewController {
-    
-    override var popupHeight: CGFloat {
-        return 350.dp
-    }
-    
-    override var popupTopCornerRadius: CGFloat {
-        return 30.dp
-    }
-    
+class DialpadVC: UIViewController {
+
     override func viewDidLoad() {
         super.viewDidLoad()
         setupViews()
@@ -19,16 +10,6 @@ class DialpadVC: BottomPopupViewController {
     
     func setupViews() {
         view.backgroundColor = UIColor(hex: "131313")
-        
-        let temp = UIView()
-        temp.translatesAutoresizingMaskIntoConstraints = false
-        temp.backgroundColor = UIColor(hex: "131313")
-        self.view.addSubview(temp)
-        temp.addConstraints(left: .equalToSuperView(0), right: .equalToSuperView(0), bottom: .equalToSuperView(0), height: .equalTo(50))
-        
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
-            temp.transform = temp.transform.translatedBy(x: 0, y: 50)
-        }
         
         let mainStackView = UIStackView()
         mainStackView.axis = .horizontal

@@ -1,5 +1,5 @@
 {
-  "originHash" : "cd8ae01a5c1db4dd3da255fe309da2d69d8a8e1ad862b6edcfe0a2e3fad36557",
+  "originHash" : "e6fef96824449381b148788ad1ba9d7821cafeb86da9efb9bcbcbb1d2e8fa30f",
   "pins" : [
     {
       "identity" : "abseil-cpp-binary",
@@ -17,15 +17,6 @@
       "state" : {
         "revision" : "61b85103a1aeed8218f17c794687781505fbbef5",
         "version" : "11.2.0"
-      }
-    },
-    {
-      "identity" : "bottompopup",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/ergunemr/BottomPopup",
-      "state" : {
-        "revision" : "23e3ce5ab9e1576aae60bad90cf7eea34709881d",
-        "version" : "0.7.1"
       }
     },
     {

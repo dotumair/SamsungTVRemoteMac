@@ -155,14 +155,17 @@ class RemoteVC: UIViewController {
                 break
             case .more:
                 let vc = DialpadVC()
-                self.present(vc, animated: true)
+                let presenter = NBBottomSheetController(configuration: NBBottomSheetConfiguration(sheetSize: .fixed(350)))
+                presenter.present(vc, on: self)
                 break
             case .keyboard:
                 if !InAppService.shared.isProUser {
+                    self.presentInAppScreen()
                     return
                 }
                 let vc = KeyboardVC()
-                self.present(vc, animated: true)
+                let presenter = NBBottomSheetController(configuration: NBBottomSheetConfiguration(sheetSize: .fixed(250)))
+                presenter.present(vc, on: self)
             }
         }
         

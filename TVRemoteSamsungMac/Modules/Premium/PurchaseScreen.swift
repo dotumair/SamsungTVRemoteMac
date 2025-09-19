@@ -1,6 +1,5 @@
 
 import UIKit
-import BottomPopup
 import StoreKit
 import ProgressHUD
 
@@ -273,7 +272,8 @@ class PurchaseScreen: UIViewController {
 
     @objc private func viewAllPlansTapped() {
         let vc = AllPurchasesScreen()
-        self.present(vc, animated: true)
+        let presenter = NBBottomSheetController(configuration: NBBottomSheetConfiguration(sheetSize: .fixed(550)))
+        presenter.present(vc, on: self)
 //        let vc = SubscriptionPopupVC()
 //        vc.popupDelegate = self
 //        self.present(vc, animated: true)
@@ -325,13 +325,5 @@ extension PurchaseScreen: UICollectionViewDelegate, UICollectionViewDataSource, 
         let purchase = availablePurchases[indexPath.item]
         cell.setupCell(with: purchase, isSelected: purchase == selectedPurchase)
         return cell
-    }
-}
-
-extension PurchaseScreen: BottomPopupDelegate {
-    func bottomPopupDidDismiss() {
-        if InAppService.shared.isProUser {
-            self.dismiss(animated: true)
-        }
     }
 }

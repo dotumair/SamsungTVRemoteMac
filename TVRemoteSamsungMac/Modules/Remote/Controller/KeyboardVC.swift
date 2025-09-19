@@ -1,12 +1,7 @@
 
 import UIKit
-import BottomPopup
 
-class KeyboardVC: BottomPopupViewController {
-    
-    override var popupHeight: CGFloat {
-        return 250.dp
-    }
+class KeyboardVC: UIViewController {
     
     // MARK: - Views
     

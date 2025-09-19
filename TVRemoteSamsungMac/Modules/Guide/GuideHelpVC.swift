@@ -1,16 +1,7 @@
 
 import UIKit
-import BottomPopup
 
-class GuideHelpVC: BottomPopupViewController {
-    
-    override var popupHeight: CGFloat {
-        return 300
-    }
-    
-    override var popupTopCornerRadius: CGFloat {
-        return 20
-    }
+class GuideHelpVC: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()

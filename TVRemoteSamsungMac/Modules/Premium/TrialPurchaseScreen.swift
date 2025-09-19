@@ -2,7 +2,6 @@
 import UIKit
 import StoreKit
 import ProgressHUD
-import BottomPopup
 
 class TrialPurchaseScreen: UIViewController {
     
@@ -282,14 +281,6 @@ class TrialPurchaseScreen: UIViewController {
     
     func dismissController() {
         self.dismiss(animated: true)
-    }
-}
-
-extension TrialPurchaseScreen: BottomPopupDelegate {
-    func bottomPopupDidDismiss() {
-        if InAppService.shared.isProUser {
-            self.dismiss(animated: true)
-        }
     }
 }
 

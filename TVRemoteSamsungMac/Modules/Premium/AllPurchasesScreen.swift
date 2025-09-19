@@ -2,14 +2,9 @@
 import UIKit
 import StoreKit
 import ProgressHUD
-import BottomPopup
 
-class AllPurchasesScreen: BottomPopupViewController {
-    
-    override var popupHeight: CGFloat {
-        return 500
-    }
-    
+class AllPurchasesScreen: UIViewController {
+
     private var selectedPurchase: InAppItem = .weekly {
         didSet {
             let trial = InAppService.shared.getTrialDays(for: selectedPurchase)
@@ -84,16 +79,6 @@ class AllPurchasesScreen: BottomPopupViewController {
             titleLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 16),
             titleLabel.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -16)
         ])
-        
-        let temp = UIView()
-        temp.translatesAutoresizingMaskIntoConstraints = false
-        temp.backgroundColor = UIColor.background
-        self.view.addSubview(temp)
-        temp.addConstraints(left: .equalToSuperView(0), right: .equalToSuperView(0), bottom: .equalToSuperView(0), height: .equalTo(50))
-        
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
-            temp.transform = temp.transform.translatedBy(x: 0, y: 50)
-        }
     }
 
     private func setupCollectionView() {
@@ -109,7 +94,7 @@ class AllPurchasesScreen: BottomPopupViewController {
     private func setupContinueButton() {
         continueButton.addTarget(self, action: #selector(continueButtonPressed(_:)), for: .touchUpInside)
         view.addSubview(continueButton)
-        continueButton.addConstraints(left: .equalToSuperView(20), right: .equalToSuperView(-20), bottom: .equalToWithOffset(view.safeAreaLayoutGuide.snp.bottom, 1), height: .equalTo(60))
+        continueButton.addConstraints(left: .equalToSuperView(20), right: .equalToSuperView(-20), bottom: .equalToWithOffset(view.safeAreaLayoutGuide.snp.bottom, -20), height: .equalTo(60))
     }
     
     @objc func continueButtonPressed(_ sender: UIButton) {

@@ -100,9 +100,9 @@ class InAppService {
     }
 
     var isProUser: Bool {
-//        #if DEBUG
-//        return false
-//        #endif
+        #if DEBUG
+        return true
+        #endif
         return UserDefaults.standard.bool(forKey: proIdentifier)
     }
     

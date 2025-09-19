@@ -22,8 +22,8 @@ class MainVC: UIViewController {
             case .disconnected:
                 if let topViewController = UIApplication.topViewController() {
                     let vc = NoDevicesVC()
-                    //                    vc.modalPresentationStyle = .fullScreen
-                    topViewController.present(vc, animated: true)
+                    let presenter = NBBottomSheetController(configuration: NBBottomSheetConfiguration(sheetSize: .fixed(550)))
+                    presenter.present(vc, on: topViewController)
                 }
                 break
             case .unauthorized:

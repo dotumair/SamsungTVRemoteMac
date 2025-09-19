@@ -1,21 +1,12 @@
 
 import UIKit
-import BottomPopup
 import ProgressHUD
 import Combine
 
 //check wifi connectivity
 
-class NoDevicesVC: BottomPopupViewController {
-    
-    override var popupHeight: CGFloat {
-        return 600.dp
-    }
-    
-    override var popupTopCornerRadius: CGFloat {
-        return 30.dp
-    }
-    
+class NoDevicesVC: UIViewController {
+
     var isSearchingForTVs: Bool = false {
         didSet {
             if isSearchingForTVs {
@@ -123,7 +114,7 @@ class NoDevicesVC: BottomPopupViewController {
     
     private lazy var addManuallyButton: UIButton = {
         let button = UIButton(type: .system)
-        button.setTitle("Add Manually", for: .normal)
+        button.setTitle("Connect a TV", for: .normal)
         button.setImage(UIImage(systemName: "plus", withConfiguration: UIImage.SymbolConfiguration(pointSize: 16.dp, weight: .bold)), for: .normal)
         button.tintColor = .white
         button.setTitleColor(.white, for: .normal)
@@ -213,7 +204,7 @@ class NoDevicesVC: BottomPopupViewController {
         
         mainImageView.addConstraints(height: .equalTo(120))
         
-        buttonStack.addConstraints(left: .equalToSuperView(20), right: .equalToSuperView(-20), bottom: .equalToWithOffset(view.safeAreaLayoutGuide.snp.bottom, -10))
+        buttonStack.addConstraints(left: .equalToSuperView(20), right: .equalToSuperView(-20), bottom: .equalToWithOffset(view.safeAreaLayoutGuide.snp.bottom, -20))
         
         collectionView.addConstraints(top: .equalToWithOffset(titleLabel.snp.bottom, 20), left: .equalToSuperView(30), right: .equalToSuperView(-30), bottom: .equalToWithOffset(buttonStack.snp.top, -20))
         

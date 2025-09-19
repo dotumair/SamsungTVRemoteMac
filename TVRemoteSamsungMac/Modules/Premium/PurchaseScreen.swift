@@ -6,23 +6,25 @@ import ProgressHUD
 
 class PurchaseScreen: UIViewController {
   
-    var selectedPurchase: InAppItem = .weekly
+    var selectedPurchase: InAppItem? = nil
+    var availablePurchases: [InAppItem] = []
 
     private lazy var titleLabel: UILabel = {
         let label = UILabel()
         label.translatesAutoresizingMaskIntoConstraints = false
-        label.font = UIFont.appFont(ofSize: 24.dp, weight: .bold)
-        label.textColor = UIColor.white
+        label.font = UIFont.appFont(ofSize: 34.dp, weight: .bold)
+        label.textColor = UIColor.foreground
         label.textAlignment = .left
         label.numberOfLines = 0
         
         let paragraphStyle = NSMutableParagraphStyle()
         paragraphStyle.lineSpacing = 2
-        paragraphStyle.alignment = .left
+        paragraphStyle.alignment = .center
 
-        let attributedString = NSMutableAttributedString(string: "Clean your E-mail inbox faster \nwith", attributes: [NSAttributedString.Key.paragraphStyle : paragraphStyle])
-        let secondString = NSAttributedString(string: " AI Premium", attributes: [
-            NSAttributedString.Key.foregroundColor: UIColor.foreground
+        let attributedString = NSMutableAttributedString(string: "Premium", attributes: [NSAttributedString.Key.paragraphStyle : paragraphStyle])
+        let secondString = NSAttributedString(string: "\nSAMSUNG TV Remote", attributes: [
+            NSAttributedString.Key.foregroundColor: UIColor.white,
+            NSAttributedString.Key.paragraphStyle: paragraphStyle
         ])
         attributedString.append(secondString)
         label.attributedText = attributedString
@@ -32,6 +34,7 @@ class PurchaseScreen: UIViewController {
     
     private lazy var enableTrialView: TrialSwitchView = {
         let view = TrialSwitchView()
+        view.backgroundColor = UIColor.white.withAlphaComponent(0.08)
         view.translatesAutoresizingMaskIntoConstraints = false
         view.layer.cornerRadius = 30.dp
         view.layer.borderColor = UIColor.white.cgColor
@@ -59,7 +62,7 @@ class PurchaseScreen: UIViewController {
         let button = UIButton(type: .system)
         button.translatesAutoresizingMaskIntoConstraints = false
         button.setTitle("Continue", for: .normal)
-        button.titleLabel?.font = UIFont.appFont(ofSize: 24.dp, weight: .semibold)
+        button.titleLabel?.font = UIFont.appFont(ofSize: 22.dp, weight: .semibold)
         button.titleLabel?.adjustsFontSizeToFitWidth = true
         button.titleLabel?.minimumScaleFactor = 0.4
         button.titleLabel?.lineBreakMode = .byClipping
@@ -71,12 +74,12 @@ class PurchaseScreen: UIViewController {
         return button
     }()
     
-//    private let stepsView: ListStepsView = {
-//        let view = ListStepsView()
-//        view.translatesAutoresizingMaskIntoConstraints = false
-//        view.backgroundColor = .clear
-//        return view
-//    }()
+    private let featureView: ProFeaturesView = {
+        let view = ProFeaturesView()
+        view.translatesAutoresizingMaskIntoConstraints = false
+        view.backgroundColor = .clear
+        return view
+    }()
     
     private lazy var bottomView = {
         let view = UIView()
@@ -93,13 +96,29 @@ class PurchaseScreen: UIViewController {
         setupTopBarViews()
         setupBottomView()
         setupPlans()
+        
+        if let trialPurchase = InAppItem(rawValue: CLConfigService.shared.defaultTrialPurchase) {
+            if trialPurchase == .weeklyTrial {
+                self.selectedPurchase = .yearly
+                self.availablePurchases = [.weeklyTrial, .yearly]
+            } else {
+                self.selectedPurchase = .weekly
+                self.availablePurchases = [.weekly, .yearlyTrial]
+            }
+        } else {
+            self.selectedPurchase = .weekly
+            self.availablePurchases = [.weekly, .yearly]
+        }
+        self.updateContinuButtonText()
+        self.collectionView.reloadData()
     }
 
     private func setupTopBarViews() {
-        let iconImageView = UIImageView(image: nil)
+        let iconImageView = UIImageView(image: UIImage(named: "paywall_bg"))
         iconImageView.translatesAutoresizingMaskIntoConstraints = false
         iconImageView.contentMode = .scaleAspectFit
-        view.addSubview(iconImageView)
+        view.insertSubview(iconImageView, at: 0)
+        iconImageView.equalToSuperView()
 
         let closeButton = UIButton(type: .system)
         closeButton.translatesAutoresizingMaskIntoConstraints = false
@@ -110,41 +129,38 @@ class PurchaseScreen: UIViewController {
         closeButton.backgroundColor = UIColor.clear
         closeButton.layer.cornerRadius = 10
         closeButton.layer.borderWidth = 1.0
-        closeButton.layer.borderColor = UIColor(hex: "242426").cgColor
+        closeButton.layer.borderColor = UIColor.white.cgColor
         closeButton.clipsToBounds = true
         closeButton.addTarget(self, action: #selector(closeButtonTapped), for: .touchUpInside)
         view.addSubview(closeButton)
         
-        let restoreButton = UIButton(type: .system)
-        restoreButton.translatesAutoresizingMaskIntoConstraints = false
-        restoreButton.setTitle("Restore Purchase", for: .normal)
-        restoreButton.setTitleColor(.white, for: .normal) // Text color
-        restoreButton.backgroundColor = UIColor.clear
-        restoreButton.layer.cornerRadius = 10 // Rounded corners
-        restoreButton.layer.borderWidth = 1.0
-        restoreButton.layer.borderColor = UIColor(hex: "242426").cgColor
-        restoreButton.clipsToBounds = true
-        restoreButton.titleLabel?.font = UIFont.appFont(ofSize: 16.dp, weight: .medium)
-        restoreButton.addTarget(self, action: #selector(restorePurchaseButtonTapped), for: .touchUpInside)
-        view.addSubview(restoreButton)
+//        let restoreButton = UIButton(type: .system)
+//        restoreButton.translatesAutoresizingMaskIntoConstraints = false
+//        restoreButton.setTitle("Restore Purchase", for: .normal)
+//        restoreButton.setTitleColor(.white, for: .normal) // Text color
+//        restoreButton.backgroundColor = UIColor.clear
+//        restoreButton.layer.cornerRadius = 10 // Rounded corners
+//        restoreButton.layer.borderWidth = 1.0
+//        restoreButton.layer.borderColor = UIColor(hex: "242426").cgColor
+//        restoreButton.clipsToBounds = true
+//        restoreButton.titleLabel?.font = UIFont.appFont(ofSize: 16.dp, weight: .medium)
+//        view.addSubview(restoreButton)
         
-        restoreButton.addConstraints(top: .equalToWithOffset(view.safeAreaLayoutGuide.snp.top,UIDevice.isPad ? 20 : 5), right: .equalToSuperView(-16), width: .equalTo(160.dp), height: .equalTo(40.dp))
+//        restoreButton.addConstraints(top: .equalToWithOffset(view.safeAreaLayoutGuide.snp.top, 10), right: .equalToSuperView(-16), width: .equalTo(160.dp), height: .equalTo(40.dp))
         
         view.addSubview(titleLabel)
-        view.addSubview(enableTrialView)
+        view.addSubview(featureView)
         
-        iconImageView.addConstraints(top: .equalToWithOffset(view.safeAreaLayoutGuide.snp.top, 0), left: .equalToSuperView(50), right: .equalToSuperView(-50), height: .equalTo(200.dp))
+        closeButton.addConstraints(top: .equalToWithOffset(view.safeAreaLayoutGuide.snp.top, 20), left: .equalToSuperView(16), width: .equalTo(40.dp), height: .equalTo(40.dp))
 
-        closeButton.addConstraints(top: .equalToWithOffset(view.safeAreaLayoutGuide.snp.top, 5), left: .equalToSuperView(16), width: .equalTo(40.dp), height: .equalTo(40.dp))
-
-        titleLabel.addConstraints(top: .equalToWithOffset(iconImageView.snp.bottom, 10.dp), left: .equalToSuperView(20), right: .equalToSuperView(-20))
+        titleLabel.addConstraints(top: .equalToWithOffset(view.safeAreaLayoutGuide.snp.top, 200.dp), left: .equalToSuperView(20), right: .equalToSuperView(-20))
         
-        enableTrialView.addConstraints(top: .equalToWithOffset(titleLabel.snp.bottom, 20), left: .equalToSuperView(20), right: .equalToSuperView(-20), height: .equalTo(60.dp))
+        featureView.addConstraints(top: .equalToWithOffset(titleLabel.snp.bottom, 10), left: .equalToSuperView(60), right: .equalToSuperView(-40), height: .equalTo(180))
     }
     
     private func setupPlans() {
         view.addSubview(collectionView)
-        collectionView.addConstraints(top: .equalToWithOffset(enableTrialView.snp.bottom, 20), left: .equalToSuperView(20), right: .equalToSuperView(-20), bottom: .equalToWithOffset(bottomView.snp.top, -10))
+        collectionView.addConstraints(top: .equalToWithOffset(featureView.snp.bottom, 40), left: .equalToSuperView(20), right: .equalToSuperView(-20), bottom: .equalToWithOffset(bottomView.snp.top, -10))
         collectionView.reloadData()
     }
     
@@ -163,6 +179,13 @@ class PurchaseScreen: UIViewController {
         privacyButton.titleLabel?.font = UIFont.appFont(ofSize: 14.dp, weight: .regular)
         privacyButton.addTarget(self, action: #selector(privacyPolicyTapped), for: .touchUpInside)
         
+        let restoreButton = UIButton(type: .system)
+        restoreButton.translatesAutoresizingMaskIntoConstraints = false
+        restoreButton.setTitle("Restore Purchases", for: .normal)
+        restoreButton.setTitleColor(UIColor.white, for: .normal)
+        restoreButton.titleLabel?.font = UIFont.appFont(ofSize: 14.dp, weight: .semibold)
+        restoreButton.addTarget(self, action: #selector(restorePurchaseButtonTapped), for: .touchUpInside)
+
         let termsButton = UIButton(type: .system)
         termsButton.translatesAutoresizingMaskIntoConstraints = false
         termsButton.setTitle("Terms of Service", for: .normal)
@@ -171,35 +194,45 @@ class PurchaseScreen: UIViewController {
         termsButton.addTarget(self, action: #selector(termsOfServiceTapped), for: .touchUpInside)
 
         // Horizontal Stack View for Privacy Policy and Terms of Service
-        let linksStackView = UIStackView(arrangedSubviews: [privacyButton, termsButton])
+        let linksStackView = UIStackView(arrangedSubviews: [privacyButton, restoreButton, termsButton])
         linksStackView.translatesAutoresizingMaskIntoConstraints = false
         linksStackView.axis = .horizontal
         linksStackView.distribution = .fillEqually
         
-        [continueButton, viewAllButton, linksStackView].forEach({bottomView.addSubview($0)})
+        [enableTrialView, continueButton, viewAllButton, linksStackView].forEach({bottomView.addSubview($0)})
         
-        continueButton.addConstraints(top: .equalToSuperView(0), left: .equalToSuperView(20), right: .equalToSuperView(-20), height: .equalTo(60.dp))
+        enableTrialView.addConstraints(top: .equalToSuperView(0), left: .equalToSuperView(20), right: .equalToSuperView(-20), height: .equalTo(60.dp))
+        
+        continueButton.addConstraints(top: .equalToWithOffset(enableTrialView.snp.bottom, 20), left: .equalToSuperView(20), right: .equalToSuperView(-20), height: .equalTo(60.dp))
+        
         viewAllButton.addConstraints(top: .equalToWithOffset(continueButton.snp.bottom, 4), left: .equalToSuperView(20), right: .equalToSuperView(-20))
         linksStackView.addConstraints(left: .equalToSuperView(0), right: .equalToSuperView(-0), bottom: .equalToSuperView(-20))
         
         view.addSubview(bottomView)
-        bottomView.addConstraints(left: .equalToSuperView(0), right: .equalToSuperView(0), bottom: .equalToSuperView(0), height: .equalTo(155.dp))
+        bottomView.addConstraints(left: .equalToSuperView(0), right: .equalToSuperView(0), bottom: .equalToSuperView(0), height: .equalTo(235.dp))
         
         continueButton.addTarget(self, action: #selector(continueTapped), for: .touchUpInside)
         enableTrialView.action = { [weak self] isEnabled in
             guard let self = self else { return }
-            if isEnabled {
-                selectedPurchase = .yearly
-            } else {
-                selectedPurchase = .weekly
-            }
-            collectionView.reloadData()
+            selectedPurchase = getTrialProduct(hasTrial: isEnabled)
             updateContinuButtonText()
+            collectionView.reloadData()
         }
     }
+    
     // MARK: - Button Actions
     @objc private func closeButtonTapped() {
         dismiss(animated: true)
+    }
+    
+    private func getTrialProduct(hasTrial: Bool) -> InAppItem? {
+        for product in [availablePurchases.first, availablePurchases.last].compactMap({ $0 }) {
+            let hasProductTrial = !InAppService.shared.getTrialDays(for: product).isEmpty
+            if hasTrial == hasProductTrial {
+                return product
+            }
+        }
+        return nil
     }
 
     @objc private func restorePurchaseButtonTapped() {
@@ -221,6 +254,7 @@ class PurchaseScreen: UIViewController {
     }
     
     @objc private func continueTapped() {
+        guard let selectedPurchase = selectedPurchase else { return }
         ProgressHUD.animate("Please Wait")
         InAppService.shared.buy(id: selectedPurchase) { result in
             switch result {
@@ -238,6 +272,8 @@ class PurchaseScreen: UIViewController {
     }
 
     @objc private func viewAllPlansTapped() {
+        let vc = AllPurchasesScreen()
+        self.present(vc, animated: true)
 //        let vc = SubscriptionPopupVC()
 //        vc.popupDelegate = self
 //        self.present(vc, animated: true)
@@ -256,6 +292,7 @@ class PurchaseScreen: UIViewController {
     }
     
     func updateContinuButtonText() {
+        guard let selectedPurchase = selectedPurchase else { return }
         let trial = InAppService.shared.getTrialDays(for: selectedPurchase)
         if trial.isEmpty {
             enableTrialView.enableSwitch.isOn = false
@@ -264,12 +301,13 @@ class PurchaseScreen: UIViewController {
             enableTrialView.enableSwitch.isOn = true
             continueButton.setTitle(trial, for: .normal)
         }
+        collectionView.reloadData()
     }
 }
 
 extension PurchaseScreen: UICollectionViewDelegate, UICollectionViewDataSource, UICollectionViewDelegateFlowLayout {
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-        return InAppItem.trialPurchases.count
+        return availablePurchases.count
     }
     
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
@@ -277,14 +315,14 @@ extension PurchaseScreen: UICollectionViewDelegate, UICollectionViewDataSource, 
     }
     
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
-        selectedPurchase = InAppItem.trialPurchases[indexPath.item]
+        selectedPurchase = availablePurchases[indexPath.item]
         updateContinuButtonText()
         collectionView.reloadData()
     }
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         let cell = collectionView.dequeueReusableCell(withReuseIdentifier: PlanCell.identifier, for: indexPath) as! PlanCell
-        let purchase = InAppItem.trialPurchases[indexPath.item]
+        let purchase = availablePurchases[indexPath.item]
         cell.setupCell(with: purchase, isSelected: purchase == selectedPurchase)
         return cell
     }

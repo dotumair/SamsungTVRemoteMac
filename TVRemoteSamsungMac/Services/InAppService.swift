@@ -10,8 +10,9 @@ enum InAppState {
 
 enum InAppItem: String, CaseIterable {
     case weekly = "com.weekly"
-    case monthly = "com.monthly"
+    case weeklyTrial = "com.weekly2"
     case yearly = "com.yearly"
+    case yearlyTrial = "com.yearly2"
     case lifetime = "com.lifetime"
     
     static var asList: [String] {
@@ -22,6 +23,10 @@ enum InAppItem: String, CaseIterable {
         return [.weekly, .yearly]
     }
     
+    static var allPurchases: [InAppItem] {
+        return [.weekly, .yearly, .lifetime, .weeklyTrial, .yearlyTrial]
+    }
+    
     func fetchPrice() -> String {
         guard let product = InAppService.shared.getProduct(with: self) else { return "" }
         return product.displayPrice
@@ -29,11 +34,9 @@ enum InAppItem: String, CaseIterable {
     
     var offerText: String {
         switch self {
-        case .weekly:
+        case .weekly, .weeklyTrial:
             return ""
-        case .monthly:
-            return "Save 50%"
-        case .yearly:
+        case .yearly, .yearlyTrial:
             return "Best value"
         case .lifetime:
             return "One-time Purchase"
@@ -42,11 +45,9 @@ enum InAppItem: String, CaseIterable {
     
     var title: String {
         switch self {
-        case .weekly:
+        case .weekly, .weeklyTrial:
             return "Weekly"
-        case .monthly:
-            return "Monthly"
-        case .yearly:
+        case .yearly, .yearlyTrial:
             return "Yearly"
         case .lifetime:
             return "Lifetime"
@@ -55,9 +56,8 @@ enum InAppItem: String, CaseIterable {
     
     var duration: String {
         switch self {
-        case .weekly: return "Week"
-        case .monthly: return "Month"
-        case .yearly: return "Year"
+        case .weekly, .weeklyTrial: return "Week"
+        case .yearly, .yearlyTrial: return "Year"
         case .lifetime: return "Lifetime"
         }
     }
@@ -100,9 +100,9 @@ class InAppService {
     }
 
     var isProUser: Bool {
-        #if DEBUG
-        return true
-        #endif
+//        #if DEBUG
+//        return false
+//        #endif
         return UserDefaults.standard.bool(forKey: proIdentifier)
     }
     

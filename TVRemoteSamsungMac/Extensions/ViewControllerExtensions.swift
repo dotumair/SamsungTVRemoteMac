@@ -43,7 +43,7 @@ extension UIViewController {
         
         if InAppService.shared.isProUser { return }
 
-        if FRConfigService.shared.purchaseScreenVariation() == "main" {
+        if FRConfigService.shared.purchaseScreenVariation() == "" {
             let vc = PurchaseScreen()
             vc.modalPresentationStyle = .fullScreen
             present(vc, animated: true)

@@ -32,6 +32,8 @@
   ],
   "settings" : {
     "_failTransactionsEnabled" : false,
+    "_locale" : "en_US",
+    "_storefront" : "USA",
     "_storeKitErrors" : [
       {
         "current" : null,
@@ -123,10 +125,10 @@
           "codeOffers" : [
 
           ],
-          "displayPrice" : "30.99",
+          "displayPrice" : "52.99",
           "familyShareable" : false,
           "groupNumber" : 1,
-          "internalID" : "7A8F6CF4",
+          "internalID" : "36E69455",
           "introductoryOffer" : null,
           "localizations" : [
             {
@@ -135,9 +137,9 @@
               "locale" : "en_US"
             }
           ],
-          "productID" : "com.monthly",
-          "recurringSubscriptionPeriod" : "P1M",
-          "referenceName" : "Monthly",
+          "productID" : "com.yearly",
+          "recurringSubscriptionPeriod" : "P1Y",
+          "referenceName" : "Yearly",
           "subscriptionGroupID" : "E2134007",
           "type" : "RecurringSubscription",
           "winbackOffers" : [
@@ -151,13 +153,12 @@
           "codeOffers" : [
 
           ],
-          "displayPrice" : "52.99",
+          "displayPrice" : "12.99",
           "familyShareable" : false,
           "groupNumber" : 1,
-          "internalID" : "36E69455",
+          "internalID" : "9423D1FF",
           "introductoryOffer" : {
-            "displayPrice" : "0.99",
-            "internalID" : "A3220FFC",
+            "internalID" : "2F50462A",
             "paymentMode" : "free",
             "subscriptionPeriod" : "P3D"
           },
@@ -168,9 +169,41 @@
               "locale" : "en_US"
             }
           ],
-          "productID" : "com.yearly",
+          "productID" : "com.weekly2",
+          "recurringSubscriptionPeriod" : "P1W",
+          "referenceName" : "Weekly Trial",
+          "subscriptionGroupID" : "E2134007",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : [
+
+          ]
+        },
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "99.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "1A5A63A7",
+          "introductoryOffer" : {
+            "internalID" : "D6D36CDF",
+            "paymentMode" : "free",
+            "subscriptionPeriod" : "P3D"
+          },
+          "localizations" : [
+            {
+              "description" : "",
+              "displayName" : "",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "com.yearly2",
           "recurringSubscriptionPeriod" : "P1Y",
-          "referenceName" : "Yearly",
+          "referenceName" : "Yearly Trial",
           "subscriptionGroupID" : "E2134007",
           "type" : "RecurringSubscription",
           "winbackOffers" : [

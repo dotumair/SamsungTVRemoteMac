@@ -6,10 +6,16 @@ class CLConfigService {
     static let shared = CLConfigService()
     
     private var buttonLimits: [ButtonsType: Int] = [:]
+    
+    var defaultTrialPurchase = ""
+    var allPurchasesCount = 2
 
     func fetchConfigs() {
-        Database.database().reference().child("config/ios").observe(.value) { [weak self] snapshot in
+        Database.database().reference().child("config/mac").observe(.value) { [weak self] snapshot in
             guard let self = self else { return }
+            
+            self.defaultTrialPurchase = snapshot.childSnapshot(forPath: "defaultTrialPurchase").value as? String ?? ""
+            self.allPurchasesCount = snapshot.childSnapshot(forPath: "allPurchasesCount").value as? Int ?? 3
             
             // Create a temporary dictionary to hold the new limits.
             var newLimits: [ButtonsType: Int] = [:]

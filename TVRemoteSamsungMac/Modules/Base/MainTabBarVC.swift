@@ -38,6 +38,10 @@ class MainVC: UIViewController {
         setupCustomTabBar()
         setupScrollView()
         addChildViewControllers()
+        
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1, execute: {
+            self.presentInAppScreen()
+        })
     }
     
     private func setupCustomTabBar() {
